@@ -18,20 +18,22 @@ use crate::{ext::StrExt, pretty::args};
 impl<'a> PrettyPrinter<'a> {
     pub(super) fn convert_func_call(
         &'a self,
-        ctx: Context,
+        _ctx: Context,
         func_call: FuncCall<'a>,
     ) -> ArenaDoc<'a> {
-        if func_call.callee().to_untyped().kind() == SyntaxKind::FieldAccess
-            && let Some(res) = self.try_convert_dot_chain(ctx, func_call.to_untyped())
-        {
-            return res;
-        }
-        self.convert_expr(ctx, func_call.callee())
-            + if ctx.mode.is_math() {
-                self.convert_args_in_math(ctx, func_call.args())
-            } else {
-                self.convert_args_of_func(ctx, func_call)
-            }
+        self.convert_verbatim_untyped(func_call.to_untyped())
+
+        // if func_call.callee().to_untyped().kind() == SyntaxKind::FieldAccess
+        //     && let Some(res) = self.try_convert_dot_chain(ctx, func_call.to_untyped())
+        // {
+        //     return res;
+        // }
+        // self.convert_expr(ctx, func_call.callee())
+        //     + if ctx.mode.is_math() {
+        //         self.convert_args_in_math(ctx, func_call.args())
+        //     } else {
+        //         self.convert_args_of_func(ctx, func_call)
+        //     }
     }
 
     pub(super) fn convert_args_of_func(
