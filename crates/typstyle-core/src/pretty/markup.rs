@@ -74,12 +74,13 @@ impl<'a> PrettyPrinter<'a> {
         doc
     }
 
-    pub(super) fn convert_ref(&'a self, ctx: Context, reference: Ref<'a>) -> ArenaDoc<'a> {
-        let mut doc = self.arena.text("@") + self.arena.text(reference.target());
-        if let Some(supplement) = reference.supplement() {
-            doc += self.convert_content_block(ctx, supplement);
-        }
-        doc
+    pub(super) fn convert_ref(&'a self, _ctx: Context, reference: Ref<'a>) -> ArenaDoc<'a> {
+        self.convert_verbatim_untyped(reference.to_untyped())
+        // let mut doc = self.arena.text("@") + self.arena.text(reference.target());
+        // if let Some(supplement) = reference.supplement() {
+        //     doc += self.convert_content_block(ctx, supplement);
+        // }
+        // doc
     }
 
     pub(super) fn convert_heading(&'a self, ctx: Context, heading: Heading<'a>) -> ArenaDoc<'a> {
